@@ -11,7 +11,7 @@ function NianioStartWithNl({ ptd, nianioFunc, initState, workerFactories, nianio
     function nianioTick() {
         try {
             while (queue.length > 0) {
-                const cmd = queue.pop();
+                const cmd = queue.shift();
 
                 const wrappedState = nl.c_rt_lib.ov_mk_arg(nl.imm_str("label1"), state);
                 const wrappedExtCmds = nl.c_rt_lib.ov_mk_arg(nl.imm_str("label1"), nl.json_to_imm([], extCmdsPtd, ptd));
